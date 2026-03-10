@@ -113,6 +113,8 @@ class ResearcherAgentImpl:
     - comparator: head-to-head data, benchmarks, rankings
     - critic: counterarguments, limitations, failure cases
     - horizon-scanner: recent developments, trends, predictions
+    - generalist: broad, balanced research across multiple analytical modes
+    - insight-synthesizer: frameworks, mental models, cross-domain analogies, design principles
 
     The coordinator cross-references all specialist outputs to produce a unified brief.
     """
@@ -150,6 +152,7 @@ class ResearcherAgentImpl:
             "critic",
             "horizon_scanner",
             "generalist",
+            "insight_synthesizer",
         ]
         for name in prompt_names:
             try:
@@ -160,10 +163,10 @@ class ResearcherAgentImpl:
         return prompts
 
     def _build_agent(self):
-        """Build the researcher coordinator with 6 specialist sub-agents."""
+        """Build the researcher coordinator with 7 specialist sub-agents."""
         current_datetime = datetime.now().strftime("%Y-%m-%d")
 
-        # Define the 5 specialist sub-agents
+        # Define the 7 specialist sub-agents
         specialist_configs = [
             (
                 "evidence-gatherer",
@@ -202,6 +205,13 @@ class ResearcherAgentImpl:
                 "Adapts approach to what the topic needs — facts, context, mechanisms, comparisons, "
                 "or implications. Use when the research question spans multiple modes or doesn't "
                 "clearly map to a specialist.",
+            ),
+            (
+                "insight-synthesizer",
+                "insight_synthesizer",
+                "Searches for frameworks, mental models, cross-domain analogies, and strategic synthesis material. "
+                "Derives grounded design principles and second-order insights from what it finds. "
+                "Answers: 'What frameworks apply? What does this mean? What should be done?'",
             ),
         ]
 
